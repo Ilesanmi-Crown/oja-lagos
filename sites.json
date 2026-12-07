@@ -1,4 +1,4 @@
 {
   "oja-market": { "local": "http://localhost:8090", "live": "https://oja-lagos.netlify.app" },
-  "mama-tee-kitchen": { "local": "http://127.0.0.1:8091", "live": "https://mama-tee-kitchen.netlify.app" }
+  "mama-tee-kitchen": { "local": "http://127.0.0.1:8091", "live": "https://mama-tee-kitchen-lagos.netlify.app" }
 }

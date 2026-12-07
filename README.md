@@ -11,7 +11,7 @@ visitor's own AI key, with the visitor's approval before any shop is contacted.
 | Site | Folder | Live address | Network URL |
 | --- | --- | --- | --- |
 | Ọjà Lagos (market hub) | `oja-market/` | https://oja-lagos.netlify.app | https://oja-lagos.netlify.app/oja_market |
-| Mama Tee's Kitchen (food shop) | `mama-tee-kitchen/` | https://mama-tee-kitchen.netlify.app | https://mama-tee-kitchen.netlify.app/mama_tee_kitchen |
+| Mama Tee's Kitchen (food shop) | `mama-tee-kitchen/` | https://mama-tee-kitchen-lagos.netlify.app | https://mama-tee-kitchen-lagos.netlify.app/mama_tee_kitchen |
 
 The shops are fictional and every order is simulated: no payment, no real delivery.
 
@@ -63,7 +63,7 @@ Run `node switch-urls.mjs live` before you publish.
 (cd mama-tee-kitchen && node --test "tests/*.test.mjs")
 (cd oja-market && node --test "tests/*.test.mjs")
 node tools/agentify-website/scripts/build_network.mjs oja-market/oja_market.hocon --manifest oja-market/agent-manifest.json --check
-node tools/agentify-website/scripts/check_partner.mjs https://mama-tee-kitchen.netlify.app/mama_tee_kitchen --origin https://oja-lagos.netlify.app
+node tools/agentify-website/scripts/check_partner.mjs https://mama-tee-kitchen-lagos.netlify.app/mama_tee_kitchen --origin https://oja-lagos.netlify.app
 ```
 
 ## Deploy (Netlify)
@@ -71,7 +71,7 @@ node tools/agentify-website/scripts/check_partner.mjs https://mama-tee-kitchen.n
 Create one Netlify site per folder from this repository: **Add new site → Import from
 Git**, pick this repo, set **Base directory** to the folder (`oja-market` or
 `mama-tee-kitchen`), leave the build command empty and the publish directory as the base
-directory, and name the sites `oja-lagos` and `mama-tee-kitchen`. If a name is taken,
+directory, and name the sites `oja-lagos` and `mama-tee-kitchen-lagos`. If a name is taken,
 change it in `sites.json` and run `node switch-urls.mjs live` again.
 
 ## Credits and licence
