@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "oja_market",
+      "front_man": "oja_guide",
+      "aliases": [
+        "oja_market",
+        "oja_guide"
+      ],
+      "url": "oja_market"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

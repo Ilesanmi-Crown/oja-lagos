@@ -1,0 +1,82 @@
+{
+  "brand": "Mama Tee's Kitchen Assistant",
+  "networks": [
+    {
+      "name": "mama_tee_kitchen",
+      "front_man": "mama_tee_assistant",
+      "hocon": "./mama_tee_kitchen.network.json",
+      "description": "Ask about our Nigerian dishes, allergens, address and opening hours, fill your cart and place a demo order.",
+      "tags": [
+        "agentified-website",
+        "lagos",
+        "food",
+        "oja-market"
+      ],
+      "sample_queries": [
+        "Which dishes are vegan, and which ones contain fish or egg?",
+        "Add two plates of Party Jollof Rice and one Moi Moi to my cart.",
+        "Order one Efo Riro & Pounded Yam for pickup as soon as possible. My name is Tolu Ade.",
+        "Can I pay with a card or book a table for Sunday?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites; runs page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mama_tee_kitchen",
+    "front_man": "mama_tee_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9a3412"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mama_tee_kitchen",
+        "front_man": "mama_tee_assistant",
+        "aliases": [
+          "mama_tee_kitchen",
+          "mama_tee_assistant"
+        ],
+        "url": "mama_tee_kitchen"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_kitchen_state",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order",
+      "place_order"
+    ]
+  }
+}

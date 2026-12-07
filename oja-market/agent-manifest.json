@@ -1,0 +1,80 @@
+{
+  "brand": "Ọjà Lagos Market Assistant",
+  "networks": [
+    {
+      "name": "oja_market",
+      "front_man": "oja_guide",
+      "hocon": "./oja_market.network.json",
+      "description": "Ọjà Lagos asks Lagos small shops' own assistants what they offer today, compares them and helps you order on the shop's own site.",
+      "tags": [
+        "agentified-website",
+        "lagos",
+        "marketplace",
+        "oja-market"
+      ],
+      "sample_queries": [
+        "Which shops in the market can help me, and where are they?",
+        "I want a vegan lunch in Yaba today. What can I get, and how much is it?",
+        "Order two plates of jollof rice from Mama Tee's Kitchen for pickup as soon as possible.",
+        "Can you pay for my order or get me a taxi?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://mama-tee-kitchen.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the shop sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oja_market",
+    "front_man": "oja_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oja_market",
+        "front_man": "oja_guide",
+        "aliases": [
+          "oja_market",
+          "oja_guide"
+        ],
+        "url": "oja_market"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_market_state"
+    ],
+    "bridge": "./bridge/action-bridge.html"
+  }
+}

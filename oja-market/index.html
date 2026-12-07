@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ọjà Lagos: one assistant that asks Lagos small businesses' own agents for their menus, prices and hours, compares them and helps you order — on the open agentic web.">
+    <title>Ọjà Lagos · One assistant for Lagos small shops</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Ọjà <span>Lagos</span></a>
+      <nav aria-label="Main navigation"><a href="#shops">Shops</a><a href="#how">How it works</a><a href="#assistant">Ask Ọjà</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">The open agentic market · Lagos</p>
+        <h1 id="welcome">Every shop has its own agent.<br>Ọjà talks to all of them.</h1>
+        <p>Tell Ọjà what you need. It asks each Lagos shop's own assistant for today's menu, prices and hours, compares them, and helps you order — on the shop's own site, with your say-so at every step.</p>
+        <p id="demo-note" class="demo-note">Developer demo for the Open Agentic Web Challenge — the shops are fictional, and orders are simulated, with no payment or real delivery.</p>
+      </section>
+      <section id="shops" aria-labelledby="shops-heading">
+        <h2 id="shops-heading">Shops in the market</h2>
+        <div id="shop-filters" class="chips" role="group" aria-label="Filter shops by category"></div>
+        <div id="shop-list" class="shop-grid"></div>
+        <noscript>Please enable JavaScript to see the shops.</noscript>
+      </section>
+      <section id="how" class="visit" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <p id="how-note">Each shop publishes its own agent on its own website. When you ask Ọjà a question, it asks you first, on a card, before it contacts any shop. The shop's agent then runs here in your browser, on your own AI key, and answers only from the shop's live data. To order, the shop opens its own window, where you type your details and confirm — Ọjà never sees your name, phone or address, and keeps no prices of its own.</p>
+        <p id="join-note">Run a small business in Lagos? Any shop that publishes an agent following the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web spec</a> can join the market, with no app, platform fee or exclusive deal.</p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Ọjà</h2>
+        <p>Ask which shops can help, what they have today, and what it costs. Ọjà asks the shops for you and can start an order on a shop's own site.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below, and a shop sees only the short request shown on each card you allow. You confirm anything that cannot be undone, on the shop's own site.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the shop links above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Ọjà Lagos · An open agentic market for Lagos small businesses · A demo for the Open Agentic Web Challenge</footer>
+  </body>
+</html>

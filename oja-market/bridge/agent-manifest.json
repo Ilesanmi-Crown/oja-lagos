@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "oja_market"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
