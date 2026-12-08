@@ -172,11 +172,11 @@ p { margin: 12px 0; text-wrap: pretty; }
 }
 .menu-item > * { grid-column: 2; }
 /* The pictures follow the menu order in script.js. */
-.menu-item:nth-child(1)::before { background-image: url("img/dish-jollof.svg"); }
-.menu-item:nth-child(2)::before { background-image: url("img/dish-efo.svg"); }
-.menu-item:nth-child(3)::before { background-image: url("img/dish-amala.svg"); }
-.menu-item:nth-child(4)::before { background-image: url("img/dish-agoyin.svg"); }
-.menu-item:nth-child(5)::before { background-image: url("img/dish-moimoi.svg"); }
+.menu-item:nth-child(1)::before { background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Jollof_rice_and_veggies.jpg?width=320"), url("img/dish-jollof.svg"); }
+.menu-item:nth-child(2)::before { background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Iyan_%26_Efo-Riro_%287370530836%29.jpg?width=320"), url("img/dish-efo.svg"); }
+.menu-item:nth-child(3)::before { background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Amala_and_Gbegiri_with_Ewedu_soup.jpg?width=320"), url("img/dish-amala.svg"); }
+.menu-item:nth-child(4)::before { background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Beans_and_plantain.jpg?width=320"), url("img/dish-agoyin.svg"); }
+.menu-item:nth-child(5)::before { background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Moi_moi_with_fresh_fish_and_boiled_egg.jpg?width=320"), url("img/dish-moimoi.svg"); }
 .menu-item p { margin: 4px 0; }
 .item-heading, .item-actions, .cart-line, .total { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .item-heading { align-items: baseline; }
@@ -760,7 +760,16 @@ body > dialog:not(.assistant-review) {
 }
 
 /* Motion: the plates turn as the menu scrolls (motion.js sets --spin). */
-.menu-item::before { border-radius: 50%; transform: rotate(var(--spin, 0deg)); }
+/* Real food photos from Wikimedia Commons, with the drawing underneath in case a photo
+   cannot load. Credits are in the page footer. */
+.menu-item::before {
+  border-radius: 50%;
+  background-size: cover, 86%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--line-strong), 0 8px 18px rgba(0, 0, 0, .12);
+  transform: rotate(calc(var(--spin, 0deg) * .3));
+}
 .menu-items { --spot: rgba(245, 158, 11, .2); }
 
 /* Guide: buttons, "tap to ask" questions, the setup steps, the floating ask button and
@@ -862,3 +871,6 @@ body > dialog:not(.assistant-review) {
 .how-order { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 8px 0 0; font-weight: 700; color: var(--ink-soft); }
 .how-order li { display: flex; align-items: center; gap: 8px; }
 .how-order span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-dark); font-size: .85rem; font-weight: 800; }
+
+.photo-credits { font-size: .78rem; color: var(--ink-soft); margin-top: 6px; }
+.photo-credits a { color: inherit; }
