@@ -6,9 +6,25 @@
     <meta name="description" content="Mama Tee's Kitchen in Yaba, Lagos: home-style Nigerian food for pickup or delivery, with the menu, opening hours, a demo checkout and an assistant.">
     <title>Mama Tee's Kitchen · Yaba, Lagos</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+      // Hide animated pieces until motion.js runs; show the page anyway if it never does.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+        setTimeout(function () {
+          if (!document.documentElement.classList.contains("motion-ready")) {
+            document.documentElement.classList.remove("motion");
+          }
+        }, 3000);
+      }
+    </script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="motion.css">
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/ScrollTrigger.min.js" defer></script>
     <script type="module" src="script.js"></script>
     <script type="module" src="site.js"></script>
+    <script type="module" src="motion.js"></script>
+    <script type="module" src="guide.js"></script>
   </head>
   <body>
     <header>
@@ -18,16 +34,25 @@
     <main>
       <section class="intro" aria-labelledby="welcome">
         <p class="eyebrow">Commercial Avenue · Yaba, Lagos</p>
-        <h1 id="welcome">Home-cooked.<br>Lagos-loved.</h1>
-        <p>Jollof, swallow and soups the way Mama makes them. Pick your plate, we'll handle lunch.</p>
+        <h1 id="welcome" data-split>Home-cooked.<br>Lagos-loved.</h1>
+        <p class="lead">Jollof, swallow and soups the way Mama makes them. Order in three taps, or just ask.</p>
+        <div class="cta-row">
+          <a class="btn" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="#assistant">Ask the assistant</a>
+        </div>
+        <ol class="how-order" aria-label="How to order">
+          <li><span aria-hidden="true">1</span>Add dishes</li>
+          <li><span aria-hidden="true">2</span>Type your name</li>
+          <li><span aria-hidden="true">3</span>Place order</li>
+        </ol>
         <p id="demo-note" class="demo-note">Developer demo for the Open Agentic Web Challenge — this business is fictional, and orders are simulated, with no payment or real delivery.</p>
       </section>
       <div class="ordering-layout">
         <section id="menu" aria-labelledby="menu-heading">
-          <h2 id="menu-heading">Today's menu</h2>
+          <h2 id="menu-heading" data-reveal>Today's menu</h2>
           <p id="menu-note">Prices are in naira (₦) per plate, with no extra taxes, pack fees or delivery charges in this demo.</p>
           <p id="kitchen-note">Ewa Agoyin & Dodo is vegan. Other dishes contain meat, fish or egg; ask about allergens before you order. Everything is cooked in one shared kitchen, and our pepper level is medium-hot.</p>
-          <div id="menu-items" class="menu-items"></div>
+          <div id="menu-items" class="menu-items" data-reveal-stagger data-spotlight></div>
           <noscript>Please enable JavaScript to view the menu and place a demo order.</noscript>
         </section>
         <section id="cart" class="cart" aria-labelledby="cart-heading">
@@ -64,15 +89,36 @@
         <p>This confirmation is simulated. Refreshing the page clears it.</p>
       </section>
       <section id="visit" class="visit" aria-labelledby="visit-heading">
-        <h2 id="visit-heading">Find us</h2>
+        <h2 id="visit-heading" data-reveal>Find us</h2>
         <p id="visit-note">We're on Commercial Avenue in Yaba, a short walk from the Yaba bus stop. This is a fictional demo business, so there is no phone line.</p>
         <p id="opening-hours">Open Monday to Saturday, 10 am to 9 pm. Closed on Sundays.</p>
         <p id="around-note">We are part of the <a href="https://oja-lagos.netlify.app/">Ọjà Lagos</a> market network, where one assistant can compare and order from several Lagos shops.</p>
       </section>
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Mama Tee's Kitchen</h2>
-        <p>Ask about our dishes, allergens, address and opening hours, or let the assistant fill your cart and place a demo order.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <h2 id="assistant-heading" data-reveal>Ask Mama Tee's Kitchen</h2>
+        <ol class="setup">
+          <li class="setup-step setup-key">
+            <span class="setup-num" aria-hidden="true">1</span>
+            <div>
+              <strong data-key-label>Connect a free AI key</strong>
+              <span>One time only. Tap the button, then choose <b>Connect with OpenRouter</b> — it's free and needs no copying.</span>
+              <button type="button" class="btn btn-small" data-open-settings>Set up the assistant</button>
+            </div>
+          </li>
+          <li class="setup-step">
+            <span class="setup-num" aria-hidden="true">2</span>
+            <div>
+              <strong>Ask about the food</strong>
+              <span>Type in the box below, or tap a question:</span>
+              <div class="ask-chips">
+              <button type="button" class="ask-chip" data-ask="Which dishes are vegan?">Which dishes are vegan?</button>
+              <button type="button" class="ask-chip" data-ask="Add two plates of Party Jollof Rice to my cart.">Add two plates of Party Jollof Rice to my cart.</button>
+              <button type="button" class="ask-chip" data-ask="Are you open now, and where are you?">Are you open now, and where are you?</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="assistant-note">🔒 Your messages and this page's menu go only to the AI provider you pick, and you confirm every order before it's placed.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -87,6 +133,8 @@
         </div>
       </section>
     </main>
+    <a class="cart-bar is-hidden" href="#cart"><span>🛒 <b data-cart-count>0 plates</b> · <b data-cart-total>₦0</b></span><span>View order →</span></a>
+    <a class="float-ask is-hidden" href="#assistant">💬 Ask us</a>
     <footer>Mama Tee's Kitchen · Commercial Avenue, Yaba, Lagos · A fictional demo for the Open Agentic Web</footer>
   </body>
 </html>

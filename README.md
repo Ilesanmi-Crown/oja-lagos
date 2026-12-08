@@ -78,4 +78,9 @@ change it in `sites.json` and run `node switch-urls.mjs live` again.
 
 The browser runtime and build scripts in `runtime/` and `tools/agentify-website/` come
 from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web)
-under the Apache-2.0 licence. Fonts are under the SIL Open Font License (see `fonts/`).
+under the Apache-2.0 licence. Fonts are under the SIL Open Font License (see `fonts/`). Motion uses
+[GSAP](https://github.com/greensock/GSAP) 3.15.1 (GreenSock standard no-charge licence)
+and [Lenis](https://github.com/darkroomengineering/lenis) 1.3.30 (MIT), both stored in each
+site's `vendor/` folder, with effects adapted from [React Bits](https://github.com/DavidHDev/react-bits)
+(split text, count-up, spotlight card) rewritten in plain JavaScript in `motion.js`. All
+motion turns off when the visitor's device asks for reduced motion.

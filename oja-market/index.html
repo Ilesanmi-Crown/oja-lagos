@@ -6,9 +6,25 @@
     <meta name="description" content="Ọjà Lagos: one assistant that asks Lagos small businesses' own agents for their menus, prices and hours, compares them and helps you order — on the open agentic web.">
     <title>Ọjà Lagos · One assistant for Lagos small shops</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+      // Hide animated pieces until motion.js runs; show the page anyway if it never does.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+        setTimeout(function () {
+          if (!document.documentElement.classList.contains("motion-ready")) {
+            document.documentElement.classList.remove("motion");
+          }
+        }, 3000);
+      }
+    </script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="motion.css">
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/ScrollTrigger.min.js" defer></script>
     <script type="module" src="script.js"></script>
     <script type="module" src="site.js"></script>
+    <script type="module" src="motion.js"></script>
+    <script type="module" src="guide.js"></script>
   </head>
   <body>
     <header>
@@ -17,26 +33,70 @@
     </header>
     <main>
       <section class="intro" aria-labelledby="welcome">
+        <div class="adire" aria-hidden="true"></div>
         <p class="eyebrow">The open agentic market · Lagos</p>
-        <h1 id="welcome">Every shop has its own agent.<br>Ọjà talks to all of them.</h1>
-        <p>Tell Ọjà what you need. It asks each Lagos shop's own assistant for today's menu, prices and hours, compares them, and helps you order — on the shop's own site, with your say-so at every step.</p>
+        <h1 id="welcome" data-split>Every shop has its own agent.<br>Ọjà talks to all of them.</h1>
+        <p class="lead">Tell Ọjà what you need. It checks Lagos shops for you, compares prices, and helps you order.</p>
+        <div class="cta-row">
+          <a class="btn" href="#assistant">Ask Ọjà</a>
+          <a class="btn btn-ghost" href="#shops">Browse shops</a>
+        </div>
+        <div class="ask-chips ask-chips-hero" aria-label="Try asking">
+          <span class="ask-label">Try:</span>
+          <button type="button" class="ask-chip" data-ask="I want a vegan lunch in Yaba today. What can I get?">Vegan lunch in Yaba?</button>
+          <button type="button" class="ask-chip" data-ask="Which shops are open now, and what do they sell?">Who's open now?</button>
+          <button type="button" class="ask-chip" data-ask="Order two plates of jollof rice from Mama Tee's Kitchen for pickup as soon as possible.">Order jollof for pickup</button>
+        </div>
         <p id="demo-note" class="demo-note">Developer demo for the Open Agentic Web Challenge — the shops are fictional, and orders are simulated, with no payment or real delivery.</p>
       </section>
       <section id="shops" aria-labelledby="shops-heading">
-        <h2 id="shops-heading">Shops in the market</h2>
+        <h2 id="shops-heading" data-reveal>Shops in the market</h2>
         <div id="shop-filters" class="chips" role="group" aria-label="Filter shops by category"></div>
-        <div id="shop-list" class="shop-grid"></div>
+        <div id="shop-list" class="shop-grid" data-reveal-stagger data-reveal-sides data-spotlight></div>
         <noscript>Please enable JavaScript to see the shops.</noscript>
       </section>
       <section id="how" class="visit" aria-labelledby="how-heading">
-        <h2 id="how-heading">How it works</h2>
-        <p id="how-note">Each shop publishes its own agent on its own website. When you ask Ọjà a question, it asks you first, on a card, before it contacts any shop. The shop's agent then runs here in your browser, on your own AI key, and answers only from the shop's live data. To order, the shop opens its own window, where you type your details and confirm — Ọjà never sees your name, phone or address, and keeps no prices of its own.</p>
-        <p id="join-note">Run a small business in Lagos? Any shop that publishes an agent following the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web spec</a> can join the market, with no app, platform fee or exclusive deal.</p>
+        <h2 id="how-heading" data-reveal>How it works</h2>
+        <div class="flow">
+          <div class="flow-line" aria-hidden="true"><div class="flow-line-fill"></div></div>
+          <ol class="flow-steps">
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">1</span><div><strong>You ask Ọjà</strong><span>"I want a vegan lunch in Yaba today."</span></div></li>
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">2</span><div><strong>You allow each shop</strong><span>A card shows the exact request. Nothing is sent until you tap Allow.</span></div></li>
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">3</span><div><strong>The shop's own agent answers</strong><span>It runs in your browser, on your key, and reads the shop's live menu and prices.</span></div></li>
+            <li class="flow-step"><span class="flow-num" aria-hidden="true">4</span><div><strong>You order on the shop's site</strong><span>The shop's window takes your details. Ọjà only gets the order number.</span></div></li>
+          </ol>
+        </div>
+        <details class="more">
+          <summary>Privacy, and how shops join</summary>
+          <p id="how-note">Each shop publishes its own agent on its own website. When you ask Ọjà a question, it asks you first, on a card, before it contacts any shop. The shop's agent then runs here in your browser, on your own AI key, and answers only from the shop's live data. To order, the shop opens its own window, where you type your details and confirm — Ọjà never sees your name, phone or address, and keeps no prices of its own.</p>
+          <p id="join-note">Run a small business in Lagos? Any shop that publishes an agent following the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web spec</a> can join the market, with no app, platform fee or exclusive deal.</p>
+        </details>
       </section>
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Ọjà</h2>
-        <p>Ask which shops can help, what they have today, and what it costs. Ọjà asks the shops for you and can start an order on a shop's own site.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below, and a shop sees only the short request shown on each card you allow. You confirm anything that cannot be undone, on the shop's own site.</p>
+        <h2 id="assistant-heading" data-reveal>Ask Ọjà</h2>
+        <ol class="setup">
+          <li class="setup-step setup-key">
+            <span class="setup-num" aria-hidden="true">1</span>
+            <div>
+              <strong data-key-label>Connect a free AI key</strong>
+              <span>One time only. Tap the button, then choose <b>Connect with OpenRouter</b> — it's free and needs no copying.</span>
+              <button type="button" class="btn btn-small" data-open-settings>Set up the assistant</button>
+            </div>
+          </li>
+          <li class="setup-step">
+            <span class="setup-num" aria-hidden="true">2</span>
+            <div>
+              <strong>Ask Ọjà</strong>
+              <span>Type in the box below, or tap a question:</span>
+              <div class="ask-chips">
+              <button type="button" class="ask-chip" data-ask="What shops are in the market?">What shops are in the market?</button>
+              <button type="button" class="ask-chip" data-ask="I want a vegan lunch in Yaba today. What can I get?">I want a vegan lunch in Yaba today. What can I get?</button>
+              <button type="button" class="ask-chip" data-ask="Order two plates of jollof rice from Mama Tee's Kitchen for pickup as soon as possible.">Order two plates of jollof rice from Mama Tee's Kitchen for pickup as soon as possible.</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="assistant-note">🔒 Your messages go only to the AI provider you pick. A shop sees only the short request you allow, and you confirm every order on the shop's own site.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the shop links above.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -51,6 +111,7 @@
         </div>
       </section>
     </main>
+    <a class="float-ask is-hidden" href="#assistant">💬 Ask Ọjà</a>
     <footer>Ọjà Lagos · An open agentic market for Lagos small businesses · A demo for the Open Agentic Web Challenge</footer>
   </body>
 </html>

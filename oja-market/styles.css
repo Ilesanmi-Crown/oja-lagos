@@ -796,3 +796,144 @@ body > dialog:not(.assistant-review) {
 }
 .tag-area { background: #fcf3e1; color: #7a4f06; }
 .shop-link { font-weight: 800; }
+
+/* Motion: the Adire-inspired pattern drifting behind the hero. */
+body { overflow-x: clip; }
+.intro { position: relative; isolation: isolate; }
+.adire {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  opacity: .14;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%2314532d' stroke-width='2'%3E%3Ccircle cx='20' cy='20' r='14'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%2314532d'/%3E%3Cpath d='M44 6v28M52 6v28M60 6v28M68 6v28M76 6v28'/%3E%3Cpath d='M6 46l28 28M34 46L6 74'/%3E%3C/g%3E%3Cg fill='%2314532d'%3E%3Ccircle cx='48' cy='50' r='2.5'/%3E%3Ccircle cx='60' cy='50' r='2.5'/%3E%3Ccircle cx='72' cy='50' r='2.5'/%3E%3Ccircle cx='48' cy='62' r='2.5'/%3E%3Ccircle cx='60' cy='62' r='2.5'/%3E%3Ccircle cx='72' cy='62' r='2.5'/%3E%3Ccircle cx='48' cy='74' r='2.5'/%3E%3Ccircle cx='60' cy='74' r='2.5'/%3E%3Ccircle cx='72' cy='74' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+/* Motion: "how it works" as a story that plays as you scroll. */
+.flow { position: relative; margin: 8px 0 24px; padding-left: 4px; }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.flow-step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.flow-step strong { display: block; font-family: var(--display); font-size: 1.15rem; }
+.flow-step span:not(.flow-num) { color: var(--ink-soft); }
+.flow-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: var(--surface);
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  position: relative;
+  z-index: 1;
+  transition: background .3s ease, color .3s ease;
+}
+.flow-step.is-on .flow-num, html:not(.motion-ready) .flow-num { background: var(--brand); color: #fff; }
+.flow-line { position: absolute; left: 25px; top: 22px; bottom: 22px; width: 3px; background: var(--line); border-radius: 3px; }
+.flow-line-fill { height: 100%; background: linear-gradient(var(--brand), #e0a526); transform-origin: top; border-radius: 3px; }
+.shop-grid { --spot: rgba(224, 165, 38, .25); }
+
+/* Guide: buttons, "tap to ask" questions, the setup steps, the floating ask button and
+   the cart bar. */
+.lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 34ch; margin-left: auto; margin-right: auto; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 14px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 2px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover { background: var(--brand-soft); color: var(--brand-dark); }
+.btn-small { min-height: 40px; padding: 0 18px; font-size: .95rem; margin-top: 10px; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ask-chips-hero { justify-content: center; align-items: center; margin-bottom: 4px; }
+.ask-label { font-weight: 700; color: var(--ink-soft); font-size: .9rem; }
+.ask-chip {
+  border: 1.5px dashed var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: .92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.ask-chip:hover { border-style: solid; border-color: var(--brand); color: var(--brand-dark); background: var(--brand-soft); }
+.setup { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+.setup-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: left;
+}
+.setup-step strong { display: block; font-size: 1.05rem; }
+.setup-step span:not(.setup-num) { color: var(--ink-soft); font-size: .95rem; }
+.setup-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--brand); color: #fff; font-weight: 800;
+}
+.setup.is-ready .setup-key { opacity: .7; }
+.setup.is-ready .setup-key .setup-num { background: #166534; }
+.setup.is-ready .setup-key [data-open-settings] { display: none; }
+.assistant-note { font-size: .88rem; }
+.more { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.more summary { cursor: pointer; font-weight: 800; color: var(--brand); padding: 6px 0; }
+.float-ask, .cart-bar {
+  position: fixed;
+  z-index: 50;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  transition: transform .3s ease, opacity .3s ease;
+}
+.float-ask {
+  right: 16px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 999px;
+  padding: 14px 20px;
+}
+.float-ask:hover { color: #fff; background: var(--brand-dark); }
+.cart-bar {
+  left: 16px;
+  right: 16px;
+  bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px));
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #1f1a17;
+  color: #fff;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.cart-bar:hover { color: #fff; }
+.float-ask.is-hidden, .cart-bar.is-hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
+@media (min-width: 900px) {
+  .float-ask { display: none; }
+  .cart-bar { left: auto; width: 380px; bottom: 24px; }
+}

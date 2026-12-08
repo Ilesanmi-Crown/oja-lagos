@@ -758,3 +758,107 @@ body > dialog:not(.assistant-review) {
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* Motion: the plates turn as the menu scrolls (motion.js sets --spin). */
+.menu-item::before { border-radius: 50%; transform: rotate(var(--spin, 0deg)); }
+.menu-items { --spot: rgba(245, 158, 11, .2); }
+
+/* Guide: buttons, "tap to ask" questions, the setup steps, the floating ask button and
+   the cart bar. */
+.lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 34ch; margin-left: auto; margin-right: auto; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 14px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 2px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover { background: var(--brand-soft); color: var(--brand-dark); }
+.btn-small { min-height: 40px; padding: 0 18px; font-size: .95rem; margin-top: 10px; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ask-chips-hero { justify-content: center; align-items: center; margin-bottom: 4px; }
+.ask-label { font-weight: 700; color: var(--ink-soft); font-size: .9rem; }
+.ask-chip {
+  border: 1.5px dashed var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: .92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.ask-chip:hover { border-style: solid; border-color: var(--brand); color: var(--brand-dark); background: var(--brand-soft); }
+.setup { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+.setup-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: left;
+}
+.setup-step strong { display: block; font-size: 1.05rem; }
+.setup-step span:not(.setup-num) { color: var(--ink-soft); font-size: .95rem; }
+.setup-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--brand); color: #fff; font-weight: 800;
+}
+.setup.is-ready .setup-key { opacity: .7; }
+.setup.is-ready .setup-key .setup-num { background: #166534; }
+.setup.is-ready .setup-key [data-open-settings] { display: none; }
+.assistant-note { font-size: .88rem; }
+.more { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.more summary { cursor: pointer; font-weight: 800; color: var(--brand); padding: 6px 0; }
+.float-ask, .cart-bar {
+  position: fixed;
+  z-index: 50;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  transition: transform .3s ease, opacity .3s ease;
+}
+.float-ask {
+  right: 16px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 999px;
+  padding: 14px 20px;
+}
+.float-ask:hover { color: #fff; background: var(--brand-dark); }
+.cart-bar {
+  left: 16px;
+  right: 16px;
+  bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px));
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #1f1a17;
+  color: #fff;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.cart-bar:hover { color: #fff; }
+.float-ask.is-hidden, .cart-bar.is-hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
+@media (min-width: 900px) {
+  .float-ask { display: none; }
+  .cart-bar { left: auto; width: 380px; bottom: 24px; }
+}
+.how-order { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 8px 0 0; font-weight: 700; color: var(--ink-soft); }
+.how-order li { display: flex; align-items: center; gap: 8px; }
+.how-order span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-dark); font-size: .85rem; font-weight: 800; }
