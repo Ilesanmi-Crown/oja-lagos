@@ -16,7 +16,7 @@
     "version": 1
   },
   "link_labels": {
-    "https://mama-tee-kitchen-lagos.netlify.app/mama_tee_kitchen": "Mama Tee's Kitchen"
+    "https://mamatee-kitchen.netlify.app/mama_tee_kitchen": "Mama Tee's Kitchen"
   },
   "commondefs": {
     "replacement_strings": {
@@ -46,7 +46,7 @@
       },
       "instructions": "\nYou are the market guide on the {site_name} website. You help visitors find Lagos small shops in this market's directory, find out what they offer today and what it costs, compare them, and order from them.\n{grounding_rules}\nHow to work:\n- First read the directory with website_get_market_state to see which shops fit the request. Each shop's assistantTool is the tool that asks it.\n- For food, dishes, allergens, prices, opening hours or delivery, ask mama_tee_kitchen. To order from it, once the visitor has said what they want, ask it to place the order with the dishes and quantities, and pickup or delivery; it opens its own order window, so do not ask for their name or address.\n- When several shops fit, ask each one, then compare them in a short table with the shop, item, price and link.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
-        "https://mama-tee-kitchen-lagos.netlify.app/mama_tee_kitchen"
+        "https://mamatee-kitchen.netlify.app/mama_tee_kitchen"
       ]
     }
   ]

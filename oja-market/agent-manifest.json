@@ -26,7 +26,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://mama-tee-kitchen-lagos.netlify.app"
+    "https://mamatee-kitchen.netlify.app"
   ],
   "peer_policy": {
     "mode": "closed",

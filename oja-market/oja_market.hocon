@@ -27,7 +27,7 @@
     # The name the consent card shows for each shop's network, keyed by the exact URL
     # in the calling agent's "tools".
     "link_labels": {
-        "https://mama-tee-kitchen-lagos.netlify.app/mama_tee_kitchen": "Mama Tee's Kitchen"
+        "https://mamatee-kitchen.netlify.app/mama_tee_kitchen": "Mama Tee's Kitchen"
     },
 
     "commondefs": {
@@ -97,7 +97,7 @@ How to work:
 {cruse_rules}
 """,
             "tools": [
-                "https://mama-tee-kitchen-lagos.netlify.app/mama_tee_kitchen"
+                "https://mamatee-kitchen.netlify.app/mama_tee_kitchen"
             ]
         }
     ]

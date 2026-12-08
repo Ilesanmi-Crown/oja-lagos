@@ -22,7 +22,7 @@ export class App {
       category: "Food",
       area: "Yaba",
       offers: "Home-style Nigerian dishes (jollof, swallow and soups, beans and moi moi) for pickup, or delivery in Yaba, Surulere and Ebute Metta.",
-      site: "https://mama-tee-kitchen-lagos.netlify.app/",
+      site: "https://mamatee-kitchen.netlify.app/",
       assistant: "mama_tee_kitchen",
     },
   ];
