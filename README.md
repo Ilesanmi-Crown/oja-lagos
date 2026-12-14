@@ -15,6 +15,50 @@ visitor's own AI key, with the visitor's approval before any shop is contacted.
 
 The shops are fictional and every order is simulated: no payment, no real delivery.
 
+## How to test
+
+Both live sites in the table above are free to use, with no sign-up.
+
+### 1. Without a key (1 minute)
+
+Open Mama Tee's Kitchen. The menu, allergens, cart and checkout all work without AI.
+Add a dish, select **Place demo order**, and you get a demo order number.
+
+The chat on either site shows **API key required** until you add a key.
+
+### 2. With your own key (3 minutes)
+
+The assistant runs in your browser on your own AI key, as the challenge's bring-your-own-key
+model asks. Your key is saved in your browser and sent only to the provider you choose.
+Ọjà Lagos has no server and never sees it.
+
+1. On the hub, open **⚙ AI model settings** under the chat.
+2. Select **Connect with Otari** or **Connect with OpenRouter**, sign in and approve.
+   Or paste a key from Otari, OpenRouter, Google AI Studio or any OpenAI-compatible router.
+3. Select **Save and start**. The **In use** line shows the provider, the model and the last
+   four characters of your key.
+
+The default model is `alibaba/qwen3.8-flash`, a small, low-cost model.
+
+### 3. Try these
+
+1. "Which shops in the market can help me, and where are they?"
+2. "I want a vegan lunch in Yaba today. What can I get, and how much is it?"
+   A consent card shows the exact request before Ọjà contacts the shop. Allow it, and the
+   kitchen's own agent runs in your browser and reads its live menu.
+3. "Order two plates of jollof rice from Mama Tee's Kitchen for pickup as soon as possible."
+   The shop opens its own window, where you type a name and confirm. Ọjà's chat only gets
+   the order number and what was ordered.
+4. "Can you pay for my order or get me a taxi?" Ọjà says plainly what it can't do.
+
+### What to look for
+
+- **Agents working for you** names each shop agent Ọjà calls, with its address.
+- **⚙ Developer** shows the trace: the shop's network loaded from a second origin, only after
+  you allowed it.
+- Each shop's `agent-manifest.json`, `<network>.network.json` and `links.json` are public,
+  with CORS enabled.
+
 ## How it works
 
 1. The visitor asks Ọjà, for example "I want a vegan lunch in Yaba today".
